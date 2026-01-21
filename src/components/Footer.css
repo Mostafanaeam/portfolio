@@ -1,0 +1,38 @@
+footer {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  text-align: center;
+  padding: var(--spacing-md);
+  position: relative;
+  width: 100%;
+  border-top: 1px solid var(--glass-border);
+  background: linear-gradient(
+    180deg,
+    var(--color-bg-secondary) 0%,
+    var(--color-bg-primary) 100%
+  );
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition-base);
+}
+
+footer p:hover {
+  color: var(--color-text-secondary);
+}
+
+/* Decorative Gradient Line */
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+}
