@@ -1,0 +1,129 @@
+#skills {
+  background: var(--color-bg-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Gradient */
+#skills::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    at 50% 50%,
+    hsla(280, 70%, 50%, 0.15) 0px,
+    transparent 50%
+  );
+  z-index: 0;
+}
+
+#skills h2 {
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.6s ease-out;
+}
+
+#skills ul {
+  position: relative;
+  z-index: 1;
+  list-style-type: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#skills li {
+  background: var(--gradient-primary);
+  color: var(--color-text-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all var(--transition-base);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out both;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Staggered Animation */
+#skills li:nth-child(1) {
+  animation-delay: 0.1s;
+}
+#skills li:nth-child(2) {
+  animation-delay: 0.15s;
+}
+#skills li:nth-child(3) {
+  animation-delay: 0.2s;
+}
+#skills li:nth-child(4) {
+  animation-delay: 0.25s;
+}
+#skills li:nth-child(5) {
+  animation-delay: 0.3s;
+}
+#skills li:nth-child(6) {
+  animation-delay: 0.35s;
+}
+#skills li:nth-child(7) {
+  animation-delay: 0.4s;
+}
+#skills li:nth-child(8) {
+  animation-delay: 0.45s;
+}
+
+/* Shimmer Effect */
+#skills li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: left 0.6s;
+}
+
+#skills li:hover::before {
+  left: 100%;
+}
+
+#skills li:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+  background: var(--gradient-secondary);
+}
+
+/* Alternate Gradients */
+#skills li:nth-child(odd) {
+  background: var(--gradient-primary);
+}
+
+#skills li:nth-child(even) {
+  background: var(--gradient-accent);
+}
+
+#skills li:nth-child(3n) {
+  background: var(--gradient-warm);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #skills li {
+    font-size: 0.9rem;
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+}
